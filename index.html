@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni Stratagem — Estúdio de IA</title>
+  <style>
+    :root {
+      --bg: #07070b;
+      --card: #12121a;
+      --border: #262638;
+      --accent: #7c3aed;
+      --accent-2: #a855f7;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --badge-bg: rgba(124, 58, 237, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #17102a 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container { width: 100%; max-width: 480px; }
+
+    /* Topo / Header */
+    header {
+      text-align: center;
+      margin: 18px 0 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      background: linear-gradient(90deg, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Slider Antes e Depois */
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 12px;
+      user-select: none;
+      touch-action: none;
+      background: #000;
+    }
+    .compare-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .img-after { clip-path: inset(0 0 0 50%); }
+    .slider-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.85);
+      pointer-events: none;
+    }
+    .slider-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 14px; color: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+      pointer-events: none;
+    }
+    .compare-label {
+      position: absolute;
+      bottom: 10px;
+      background: rgba(0,0,0,0.68);
+      backdrop-filter: blur(4px);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .label-before { left: 10px; }
+    .label-after { right: 10px; }
+
+    /* Vídeo em Loop */
+    .video-box {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Grade de Recursos / O que está incluso */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .feature-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: #e9d5ff;
+    }
+    .feature-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Passos */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .step-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Botões */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Omni Stratagem</div>
+      <h1>Estúdio de IA Realista</h1>
+      <p>Arraste o slider e explore as amostras geradas pelas nossas ferramentas privadas.</p>
+    </header>
+
+    <!-- CARD 1: SLIDER ANTES / DEPOIS (REALISMO & FACESWAP) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Realismo & Faceswap</div>
+        <span class="tag">Interativo</span>
+      </div>
+      <div class="card-desc">Arraste com o dedo para comparar o original com o resultado restaurado e ultra-realista.</div>
+
+      <div class="compare-box" id="compareBox">
+        <img src="antes.jpg" alt="Antes" />
+        <img src="depois.jpg" alt="Depois" class="img-after" id="imgAfter" />
+        <div class="slider-line" id="sliderLine"></div>
+        <div class="slider-knob" id="sliderKnob">↔</div>
+        <span class="compare-label label-before">Antes</span>
+        <span class="compare-label label-after">Depois</span>
+      </div>
+
+      <a href="#" class="btn" data-link="faceswap">Ver mais no Instagram</a>
+    </div>
+
+    <!-- CARD 2: VÍDEO / ANIMAÇÃO EM LOOP -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Animação & Vídeo Realista</div>
+        <span class="tag">Autoplay</span>
+      </div>
+      <div class="card-desc">Geração e animação de modelos com iluminação natural e movimento fluido.</div>
+
+      <div class="video-box">
+        <video src="amostra.mp4" autoplay loop muted playsinline></video>
+      </div>
+
+      <a href="#" class="btn" data-link="video">Falar com a Omni Stratagem</a>
+    </div>
+
+    <!-- CARD 3: O QUE O ESTÚDIO OFERECE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">O que você encontra no Estúdio</div>
+      </div>
+      <div class="card-desc">Ferramentas selecionadas para alta fidelidade e consistência visual.</div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>Faceswap Preciso</strong>
+          <span>Troca de rosto mantendo expressão e iluminação.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Pele & Poros Reais</strong>
+          <span>Remoção de granulação sem efeito plástico.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Vídeo Cinematográfico</strong>
+          <span>Movimento natural em formato vertical 9:16.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Acesso Privado</strong>
+          <span>Ambiente protegido para gerar com privacidade.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: COMO FUNCIONA -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Como funciona o acesso</div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>Explore as amostras acima e confira a qualidade real.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>Fale conosco no Instagram para acompanhar os lançamentos.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>Em breve: liberação imediata do Estúdio Completo com acesso privado.</div>
+        </div>
+      </div>
+
+      <a href="#" class="btn btn-outline" data-link="instagram">Seguir @omni_stratagem</a>
+    </div>
+
+    <footer>© 2026 Omni Stratagem Digital</footer>
+  </div>
+
+  <script>
+    // ========================================================
+    // PAINEL FÁCIL DE LINKS — QUANDO ATIVAR A KIRVANO,
+    // BASTA TROCAR OS LINKS AQUI EMBAIXO (EM UM ÚNICO LUGAR)
+    // ========================================================
+    const CONFIG_LINKS = {
+      faceswap:  "https://instagram.com/omni_stratagem", // Futuro link Kirvano Faceswap
+      video:     "https://instagram.com/omni_stratagem", // Futuro link Kirvano Vídeo / Completo
+      instagram: "https://instagram.com/omni_stratagem"  // Perfil ou Grupo VIP
+    };
+
+    // Aplica os links automaticamente nos botões
+    document.querySelectorAll("[data-link]").forEach((btn) => {
+      const key = btn.getAttribute("data-link");
+      if (CONFIG_LINKS[key]) btn.href = CONFIG_LINKS[key];
+    });
+
+    // Lógica do Slider Antes/Depois
+    const box = document.getElementById("compareBox");
+    const imgAfter = document.getElementById("imgAfter");
+    const line = document.getElementById("sliderLine");
+    const knob = document.getElementById("sliderKnob");
+    let dragging = false;
+
+    function updateSlider(clientX) {
+      const rect = box.getBoundingClientRect();
+      let percent = ((clientX - rect.left) / rect.width) * 100;
+      percent = Math.max(0, Math.min(100, percent));
+      imgAfter.style.clipPath = `inset(0 0 0 ${percent}%)`;
+      line.style.left = `${percent}%`;
+      knob.style.left = `${percent}%`;
+    }
+
+    box.addEventListener("pointerdown", (e) => { dragging = true; updateSlider(e.clientX); });
+    window.addEventListener("pointermove", (e) => { if (dragging) updateSlider(e.clientX); });
+    window.addEventListener("pointerup", () => { dragging = false; });
+  </script>
+</body>
+</html>
