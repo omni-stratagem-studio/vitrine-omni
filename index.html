@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omni Stratagem — Estúdio de IA</title>
+  <title>Omni Stratagem Studio — IA Realista</title>
   <style>
     :root {
       --bg: #07070b;
@@ -16,6 +16,8 @@
       --badge-bg: rgba(124, 58, 237, 0.15);
     }
 
+    html { scroll-behavior: smooth; }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -27,7 +29,7 @@
       background: radial-gradient(circle at top, #17102a 0%, var(--bg) 45%);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 16px 64px;
+      padding: 20px 16px 80px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -74,14 +76,14 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       gap: 8px;
     }
     .card-title { font-size: 16px; font-weight: 700; }
@@ -105,7 +107,18 @@
       margin-bottom: 14px;
     }
 
-    /* Slider Antes e Depois */
+    /* Destaque do Vídeo */
+    .video-headline {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff, #d8b4fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Slider Antes e Depois — CORREÇÃO DA ROLAGEM NO CELULAR */
     .compare-box {
       position: relative;
       width: 100%;
@@ -113,7 +126,7 @@
       overflow: hidden;
       border-radius: 12px;
       user-select: none;
-      touch-action: none;
+      touch-action: pan-y; /* Permite rolar a página para baixo sem travar */
       background: #000;
     }
     .compare-box img {
@@ -137,12 +150,12 @@
       position: absolute;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      width: 38px; height: 38px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: 2px solid #fff;
       display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 14px; color: #fff;
+      font-weight: bold; font-size: 15px; color: #fff;
       box-shadow: 0 4px 14px rgba(0,0,0,0.55);
       pointer-events: none;
     }
@@ -174,6 +187,23 @@
       object-fit: cover;
       display: block;
     }
+
+    /* Seta discreta de navegação para baixo */
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px;
+      border-radius: 8px;
+      transition: color 0.15s ease;
+    }
+    .scroll-hint:hover { color: #fff; }
 
     /* Grade de Recursos */
     .features-grid {
@@ -260,18 +290,18 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">Omni Stratagem</div>
+      <div class="badge">Omni Stratagem Studio</div>
       <h1>Estúdio de IA Realista</h1>
-      <p>Arraste os sliders e explore as amostras geradas pelas nossas ferramentas privadas.</p>
+      <p>Arraste para os lados para comparar e role para baixo para ver todas as ferramentas.</p>
     </header>
 
     <!-- CARD 1: SLIDER ANTES / DEPOIS (REALISMO & FACESWAP) -->
-    <div class="card">
+    <div class="card" id="faceswap">
       <div class="card-header">
         <div class="card-title">Realismo & Faceswap</div>
-        <span class="tag">Interativo</span>
+        <span class="tag">Arraste ↔</span>
       </div>
-      <div class="card-desc">Arraste com o dedo para comparar o original com o resultado restaurado e ultra-realista.</div>
+      <div class="card-desc">Compare o original com o resultado restaurado e ultra-realista.</div>
 
       <div class="compare-box" data-compare>
         <img src="antes.jpg" alt="Antes" />
@@ -283,10 +313,11 @@
       </div>
 
       <a href="#" class="btn" data-link="faceswap">Ver mais no Instagram</a>
+      <a href="#cartoon" class="scroll-hint">↓ Ver mais ferramentas abaixo</a>
     </div>
 
     <!-- CARD 2: NOVO SLIDER — CARTOON & PERSONAGENS INFANTIS REALISTAS -->
-    <div class="card">
+    <div class="card" id="cartoon">
       <div class="card-header">
         <div class="card-title">Foto → Cartoon & Personagens</div>
         <span class="tag tag-new">Novo</span>
@@ -303,15 +334,17 @@
       </div>
 
       <a href="#" class="btn" data-link="cartoon">Explorar Estúdio Cartoon</a>
+      <a href="#video" class="scroll-hint">↓ Ver criação de modelo e vídeo</a>
     </div>
 
-    <!-- CARD 3: VÍDEO / ANIMAÇÃO EM LOOP -->
-    <div class="card">
+    <!-- CARD 3: VÍDEO / MODELO 100% IA -->
+    <div class="card" id="video">
       <div class="card-header">
-        <div class="card-title">Animação & Vídeo Realista</div>
+        <div class="card-title">Modelo & Vídeo Realista</div>
         <span class="tag">Autoplay</span>
       </div>
-      <div class="card-desc">Geração e animação de modelos com iluminação natural e movimento fluido.</div>
+      <div class="video-headline">Crie sua modelo 100% por IA — realismo absoluto, configurada do seu jeito.</div>
+      <div class="card-desc">Geração sem censura com iluminação natural, textura de pele real e movimento fluido em vídeo.</div>
 
       <div class="video-box">
         <video src="amostra.mp4" autoplay loop muted playsinline preload="auto"></video>
@@ -342,7 +375,7 @@
         </div>
         <div class="feature-item">
           <strong>Acesso Privado</strong>
-          <span>Ambiente protegido para gerar com privacidade.</span>
+          <span>Ambiente protegido e geração sem censura.</span>
         </div>
       </div>
     </div>
@@ -379,24 +412,25 @@
     // BASTA TROCAR OS LINKS AQUI EMBAIXO (EM UM ÚNICO LUGAR)
     // ========================================================
     const CONFIG_LINKS = {
-      faceswap:  "https://instagram.com/omni_stratagem", // Futuro link Kirvano Faceswap
-      cartoon:   "https://instagram.com/omni_stratagem", // Futuro link Kirvano Cartoon / Personagens
-      video:     "https://instagram.com/omni_stratagem", // Futuro link Kirvano Vídeo / Completo
-      instagram: "https://instagram.com/omni_stratagem"  // Perfil ou Grupo VIP
+      faceswap:  "https://instagram.com/omni_stratagem",
+      cartoon:   "https://instagram.com/omni_stratagem",
+      video:     "https://instagram.com/omni_stratagem",
+      instagram: "https://instagram.com/omni_stratagem"
     };
 
-    // Aplica os links automaticamente nos botões
     document.querySelectorAll("[data-link]").forEach((btn) => {
       const key = btn.getAttribute("data-link");
       if (CONFIG_LINKS[key]) btn.href = CONFIG_LINKS[key];
     });
 
-    // Lógica para múltiplos Sliders Antes/Depois independentes
+    // Slider inteligente: só move se o movimento horizontal for maior que o vertical
     document.querySelectorAll("[data-compare]").forEach((box) => {
       const imgAfter = box.querySelector(".img-after");
       const line = box.querySelector(".slider-line");
       const knob = box.querySelector(".slider-knob");
-      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let mode = null; // "slide" ou "scroll"
 
       function updateSlider(clientX) {
         const rect = box.getBoundingClientRect();
@@ -407,9 +441,30 @@
         knob.style.left = `${percent}%`;
       }
 
-      box.addEventListener("pointerdown", (e) => { dragging = true; updateSlider(e.clientX); });
-      window.addEventListener("pointermove", (e) => { if (dragging) updateSlider(e.clientX); });
-      window.addEventListener("pointerup", () => { dragging = false; });
+      box.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        mode = null;
+      }, { passive: true });
+
+      box.addEventListener("touchmove", (e) => {
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (!mode) {
+          if (dx > dy + 4) mode = "slide";
+          else if (dy > dx + 4) mode = "scroll";
+        }
+        if (mode === "slide") {
+          e.preventDefault();
+          updateSlider(e.touches[0].clientX);
+        }
+      }, { passive: false });
+
+      // Suporte ao mouse no PC
+      let mouseDown = false;
+      box.addEventListener("mousedown", (e) => { mouseDown = true; updateSlider(e.clientX); });
+      window.addEventListener("mousemove", (e) => { if (mouseDown) updateSlider(e.clientX); });
+      window.addEventListener("mouseup", () => { mouseDown = false; });
     });
   </script>
 </body>
