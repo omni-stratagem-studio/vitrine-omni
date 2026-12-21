@@ -95,6 +95,10 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .tag-new {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
     .card-desc {
       font-size: 13px;
       color: var(--muted);
@@ -171,7 +175,7 @@
       display: block;
     }
 
-    /* Grade de Recursos / O que está incluso */
+    /* Grade de Recursos */
     .features-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -258,7 +262,7 @@
     <header>
       <div class="badge">Omni Stratagem</div>
       <h1>Estúdio de IA Realista</h1>
-      <p>Arraste o slider e explore as amostras geradas pelas nossas ferramentas privadas.</p>
+      <p>Arraste os sliders e explore as amostras geradas pelas nossas ferramentas privadas.</p>
     </header>
 
     <!-- CARD 1: SLIDER ANTES / DEPOIS (REALISMO & FACESWAP) -->
@@ -269,11 +273,11 @@
       </div>
       <div class="card-desc">Arraste com o dedo para comparar o original com o resultado restaurado e ultra-realista.</div>
 
-      <div class="compare-box" id="compareBox">
+      <div class="compare-box" data-compare>
         <img src="antes.jpg" alt="Antes" />
-        <img src="depois.jpg" alt="Depois" class="img-after" id="imgAfter" />
-        <div class="slider-line" id="sliderLine"></div>
-        <div class="slider-knob" id="sliderKnob">↔</div>
+        <img src="depois.jpg" alt="Depois" class="img-after" />
+        <div class="slider-line"></div>
+        <div class="slider-knob">↔</div>
         <span class="compare-label label-before">Antes</span>
         <span class="compare-label label-after">Depois</span>
       </div>
@@ -281,7 +285,27 @@
       <a href="#" class="btn" data-link="faceswap">Ver mais no Instagram</a>
     </div>
 
-    <!-- CARD 2: VÍDEO / ANIMAÇÃO EM LOOP -->
+    <!-- CARD 2: NOVO SLIDER — CARTOON & PERSONAGENS INFANTIS REALISTAS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Foto → Cartoon & Personagens</div>
+        <span class="tag tag-new">Novo</span>
+      </div>
+      <div class="card-desc">Transforme fotos reais em desenhos animados ou personagens infantis ultra-realistas.</div>
+
+      <div class="compare-box" data-compare>
+        <img src="cartoon-antes.jpg" alt="Foto original" />
+        <img src="cartoon-depois.jpg" alt="Cartoon realista" class="img-after" />
+        <div class="slider-line"></div>
+        <div class="slider-knob">↔</div>
+        <span class="compare-label label-before">Foto</span>
+        <span class="compare-label label-after">Cartoon</span>
+      </div>
+
+      <a href="#" class="btn" data-link="cartoon">Explorar Estúdio Cartoon</a>
+    </div>
+
+    <!-- CARD 3: VÍDEO / ANIMAÇÃO EM LOOP -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">Animação & Vídeo Realista</div>
@@ -290,13 +314,13 @@
       <div class="card-desc">Geração e animação de modelos com iluminação natural e movimento fluido.</div>
 
       <div class="video-box">
-        <video src="amostra.mp4" autoplay loop muted playsinline></video>
+        <video src="amostra.mp4" autoplay loop muted playsinline preload="auto"></video>
       </div>
 
       <a href="#" class="btn" data-link="video">Falar com a Omni Stratagem</a>
     </div>
 
-    <!-- CARD 3: O QUE O ESTÚDIO OFERECE -->
+    <!-- CARD 4: O QUE O ESTÚDIO OFERECE -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">O que você encontra no Estúdio</div>
@@ -309,8 +333,8 @@
           <span>Troca de rosto mantendo expressão e iluminação.</span>
         </div>
         <div class="feature-item">
-          <strong>Pele & Poros Reais</strong>
-          <span>Remoção de granulação sem efeito plástico.</span>
+          <strong>Cartoon Realista</strong>
+          <span>Fotos viram personagens infantis e animações.</span>
         </div>
         <div class="feature-item">
           <strong>Vídeo Cinematográfico</strong>
@@ -323,7 +347,7 @@
       </div>
     </div>
 
-    <!-- CARD 4: COMO FUNCIONA -->
+    <!-- CARD 5: COMO FUNCIONA -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">Como funciona o acesso</div>
@@ -346,7 +370,7 @@
       <a href="#" class="btn btn-outline" data-link="instagram">Seguir @omni_stratagem</a>
     </div>
 
-    <footer>© 2026 Omni Stratagem Digital</footer>
+    <footer>© 2026 Omni Stratagem Studio</footer>
   </div>
 
   <script>
@@ -356,6 +380,7 @@
     // ========================================================
     const CONFIG_LINKS = {
       faceswap:  "https://instagram.com/omni_stratagem", // Futuro link Kirvano Faceswap
+      cartoon:   "https://instagram.com/omni_stratagem", // Futuro link Kirvano Cartoon / Personagens
       video:     "https://instagram.com/omni_stratagem", // Futuro link Kirvano Vídeo / Completo
       instagram: "https://instagram.com/omni_stratagem"  // Perfil ou Grupo VIP
     };
@@ -366,25 +391,26 @@
       if (CONFIG_LINKS[key]) btn.href = CONFIG_LINKS[key];
     });
 
-    // Lógica do Slider Antes/Depois
-    const box = document.getElementById("compareBox");
-    const imgAfter = document.getElementById("imgAfter");
-    const line = document.getElementById("sliderLine");
-    const knob = document.getElementById("sliderKnob");
-    let dragging = false;
+    // Lógica para múltiplos Sliders Antes/Depois independentes
+    document.querySelectorAll("[data-compare]").forEach((box) => {
+      const imgAfter = box.querySelector(".img-after");
+      const line = box.querySelector(".slider-line");
+      const knob = box.querySelector(".slider-knob");
+      let dragging = false;
 
-    function updateSlider(clientX) {
-      const rect = box.getBoundingClientRect();
-      let percent = ((clientX - rect.left) / rect.width) * 100;
-      percent = Math.max(0, Math.min(100, percent));
-      imgAfter.style.clipPath = `inset(0 0 0 ${percent}%)`;
-      line.style.left = `${percent}%`;
-      knob.style.left = `${percent}%`;
-    }
+      function updateSlider(clientX) {
+        const rect = box.getBoundingClientRect();
+        let percent = ((clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+        imgAfter.style.clipPath = `inset(0 0 0 ${percent}%)`;
+        line.style.left = `${percent}%`;
+        knob.style.left = `${percent}%`;
+      }
 
-    box.addEventListener("pointerdown", (e) => { dragging = true; updateSlider(e.clientX); });
-    window.addEventListener("pointermove", (e) => { if (dragging) updateSlider(e.clientX); });
-    window.addEventListener("pointerup", () => { dragging = false; });
+      box.addEventListener("pointerdown", (e) => { dragging = true; updateSlider(e.clientX); });
+      window.addEventListener("pointermove", (e) => { if (dragging) updateSlider(e.clientX); });
+      window.addEventListener("pointerup", () => { dragging = false; });
+    });
   </script>
 </body>
 </html>
