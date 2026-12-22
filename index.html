@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omni Stratagem Studio — IA Realista</title>
+  <title>Omni Stratagem Studio — App IA</title>
   <style>
     :root {
       --bg: #07070b;
@@ -13,61 +13,108 @@
       --accent-2: #a855f7;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --badge-bg: rgba(124, 58, 237, 0.15);
+      --tab-bg: #181824;
     }
-
-    html { scroll-behavior: smooth; }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: radial-gradient(circle at top, #17102a 0%, var(--bg) 45%);
+      background: radial-gradient(circle at top, #17102a 0%, var(--bg) 50%);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 80px;
+      line-height: 1.45;
+      padding: 16px 14px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
     }
 
-    .container { width: 100%; max-width: 480px; }
+    .app {
+      width: 100%;
+      max-width: 460px;
+    }
 
-    /* Topo / Header */
+    /* Topo estilo App */
     header {
-      text-align: center;
-      margin: 18px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 0 2px;
     }
-    .badge {
-      display: inline-block;
-      padding: 5px 14px;
-      font-size: 11px;
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-badge {
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      border-radius: 999px;
-      background: var(--badge-bg);
       color: #c4b5fd;
-      border: 1px solid rgba(124, 58, 237, 0.4);
-      margin-bottom: 12px;
     }
-    h1 {
-      font-size: 28px;
+    .brand h1 {
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.6px;
-      background: linear-gradient(90deg, #ffffff, #c4b5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.4px;
     }
-    header p {
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Menu de Abas (Horizontal rolável no celular) */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--tab-bg);
       color: var(--muted);
-      font-size: 14px;
-      margin-top: 8px;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Área de conteúdo das abas */
+    .panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Cards */
@@ -75,15 +122,14 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 22px;
+      padding: 15px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       gap: 8px;
     }
     .card-title { font-size: 16px; font-weight: 700; }
@@ -104,12 +150,12 @@
     .card-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Destaque do Vídeo */
     .video-headline {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 6px;
@@ -118,7 +164,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Slider Antes e Depois — CORREÇÃO DA ROLAGEM NO CELULAR */
+    /* Slider Antes e Depois */
     .compare-box {
       position: relative;
       width: 100%;
@@ -126,7 +172,7 @@
       overflow: hidden;
       border-radius: 12px;
       user-select: none;
-      touch-action: pan-y; /* Permite rolar a página para baixo sem travar */
+      touch-action: pan-y;
       background: #000;
     }
     .compare-box img {
@@ -150,12 +196,12 @@
       position: absolute;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      width: 40px; height: 40px;
+      width: 38px; height: 38px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: 2px solid #fff;
       display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 15px; color: #fff;
+      font-weight: bold; font-size: 14px; color: #fff;
       box-shadow: 0 4px 14px rgba(0,0,0,0.55);
       pointer-events: none;
     }
@@ -173,10 +219,11 @@
     .label-before { left: 10px; }
     .label-after { right: 10px; }
 
-    /* Vídeo em Loop */
+    /* Vídeo */
     .video-box {
       width: 100%;
       aspect-ratio: 9 / 16;
+      max-height: 520px;
       border-radius: 12px;
       overflow: hidden;
       background: #000;
@@ -188,29 +235,43 @@
       display: block;
     }
 
-    /* Seta discreta de navegação para baixo */
-    .scroll-hint {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px;
-      border-radius: 8px;
-      transition: color 0.15s ease;
+    /* Grade de Consistência (2x2) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .scroll-hint:hover { color: #fff; }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a1a26;
+      border: 1px solid var(--border);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.7);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
 
-    /* Grade de Recursos */
+    /* Recursos / Info */
     .features-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 8px;
+      margin-bottom: 12px;
     }
     .feature-item {
       background: rgba(255, 255, 255, 0.03);
@@ -227,34 +288,6 @@
     .feature-item span {
       font-size: 12px;
       color: var(--muted);
-    }
-
-    /* Passos */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-    .step-num {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
     }
 
     /* Botões */
@@ -281,127 +314,156 @@
 
     footer {
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 14px;
+      margin-top: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <header>
-      <div class="badge">Omni Stratagem Studio</div>
-      <h1>Estúdio de IA Realista</h1>
-      <p>Arraste para os lados para comparar e role para baixo para ver todas as ferramentas.</p>
+      <div class="brand">
+        <span class="brand-badge">Omni Stratagem</span>
+        <h1>Estúdio de IA</h1>
+      </div>
+      <span class="status-pill">● Online</span>
     </header>
 
-    <!-- CARD 1: SLIDER ANTES / DEPOIS (REALISMO & FACESWAP) -->
-    <div class="card" id="faceswap">
-      <div class="card-header">
-        <div class="card-title">Realismo & Faceswap</div>
-        <span class="tag">Arraste ↔</span>
-      </div>
-      <div class="card-desc">Compare o original com o resultado restaurado e ultra-realista.</div>
+    <!-- NAVEGAÇÃO EM ABAS (ESTILO APP) -->
+    <nav class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="tab-faceswap">Faceswap</button>
+      <button class="tab-btn" data-tab="tab-consistencia">Consistência</button>
+      <button class="tab-btn" data-tab="tab-video">Vídeo IA</button>
+      <button class="tab-btn" data-tab="tab-cartoon">Cartoon</button>
+      <button class="tab-btn" data-tab="tab-sobre">Acesso</button>
+    </nav>
 
-      <div class="compare-box" data-compare>
-        <img src="antes.jpg" alt="Antes" />
-        <img src="depois.jpg" alt="Depois" class="img-after" />
-        <div class="slider-line"></div>
-        <div class="slider-knob">↔</div>
-        <span class="compare-label label-before">Antes</span>
-        <span class="compare-label label-after">Depois</span>
-      </div>
-
-      <a href="#" class="btn" data-link="faceswap">Ver mais no Instagram</a>
-      <a href="#cartoon" class="scroll-hint">↓ Ver mais ferramentas abaixo</a>
-    </div>
-
-    <!-- CARD 2: NOVO SLIDER — CARTOON & PERSONAGENS INFANTIS REALISTAS -->
-    <div class="card" id="cartoon">
-      <div class="card-header">
-        <div class="card-title">Foto → Cartoon & Personagens</div>
-        <span class="tag tag-new">Novo</span>
-      </div>
-      <div class="card-desc">Transforme fotos reais em desenhos animados ou personagens infantis ultra-realistas.</div>
-
-      <div class="compare-box" data-compare>
-        <img src="cartoon-antes.jpg" alt="Foto original" />
-        <img src="cartoon-depois.jpg" alt="Cartoon realista" class="img-after" />
-        <div class="slider-line"></div>
-        <div class="slider-knob">↔</div>
-        <span class="compare-label label-before">Foto</span>
-        <span class="compare-label label-after">Cartoon</span>
-      </div>
-
-      <a href="#" class="btn" data-link="cartoon">Explorar Estúdio Cartoon</a>
-      <a href="#video" class="scroll-hint">↓ Ver criação de modelo e vídeo</a>
-    </div>
-
-    <!-- CARD 3: VÍDEO / MODELO 100% IA -->
-    <div class="card" id="video">
-      <div class="card-header">
-        <div class="card-title">Modelo & Vídeo Realista</div>
-        <span class="tag">Autoplay</span>
-      </div>
-      <div class="video-headline">Crie sua modelo 100% por IA — realismo absoluto, configurada do seu jeito.</div>
-      <div class="card-desc">Geração sem censura com iluminação natural, textura de pele real e movimento fluido em vídeo.</div>
-
-      <div class="video-box">
-        <video src="amostra.mp4" autoplay loop muted playsinline preload="auto"></video>
-      </div>
-
-      <a href="#" class="btn" data-link="video">Falar com a Omni Stratagem</a>
-    </div>
-
-    <!-- CARD 4: O QUE O ESTÚDIO OFERECE -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">O que você encontra no Estúdio</div>
-      </div>
-      <div class="card-desc">Ferramentas selecionadas para alta fidelidade e consistência visual.</div>
-
-      <div class="features-grid">
-        <div class="feature-item">
-          <strong>Faceswap Preciso</strong>
-          <span>Troca de rosto mantendo expressão e iluminação.</span>
+    <!-- ABA 1: FACESWAP & REALISMO -->
+    <section class="panel active" id="tab-faceswap">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Realismo & Faceswap</div>
+          <span class="tag">Arraste ↔</span>
         </div>
-        <div class="feature-item">
-          <strong>Cartoon Realista</strong>
-          <span>Fotos viram personagens infantis e animações.</span>
-        </div>
-        <div class="feature-item">
-          <strong>Vídeo Cinematográfico</strong>
-          <span>Movimento natural em formato vertical 9:16.</span>
-        </div>
-        <div class="feature-item">
-          <strong>Acesso Privado</strong>
-          <span>Ambiente protegido e geração sem censura.</span>
-        </div>
-      </div>
-    </div>
+        <div class="card-desc">Compare o original com o resultado restaurado e ultra-realista.</div>
 
-    <!-- CARD 5: COMO FUNCIONA -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Como funciona o acesso</div>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div>Explore as amostras acima e confira a qualidade real.</div>
+        <div class="compare-box" data-compare>
+          <img src="antes.jpg" alt="Antes" />
+          <img src="depois.jpg" alt="Depois" class="img-after" />
+          <div class="slider-line"></div>
+          <div class="slider-knob">↔</div>
+          <span class="compare-label label-before">Antes</span>
+          <span class="compare-label label-after">Depois</span>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div>Fale conosco no Instagram para acompanhar os lançamentos.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div>Em breve: liberação imediata do Estúdio Completo com acesso privado.</div>
-        </div>
-      </div>
 
-      <a href="#" class="btn btn-outline" data-link="instagram">Seguir @omni_stratagem</a>
-    </div>
+        <a href="#" class="btn" data-link="faceswap">Desbloquear Faceswap</a>
+      </div>
+    </section>
+
+    <!-- ABA 2: CONSISTÊNCIA DE PERSONAGEM (NOVA) -->
+    <section class="panel" id="tab-consistencia">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Consistência Facial</div>
+          <span class="tag tag-new">Novo</span>
+        </div>
+        <div class="card-desc">A mesma modelo criada por IA em diferentes cenários, roupas e iluminações.</div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="modelo1.jpg" alt="Cenário 1" />
+            <span class="gallery-tag">Estúdio</span>
+          </div>
+          <div class="gallery-item">
+            <img src="modelo2.jpg" alt="Cenário 2" />
+            <span class="gallery-tag">Externo</span>
+          </div>
+          <div class="gallery-item">
+            <img src="modelo3.jpg" alt="Cenário 3" />
+            <span class="gallery-tag">Casual</span>
+          </div>
+          <div class="gallery-item">
+            <img src="modelo4.jpg" alt="Cenário 4" />
+            <span class="gallery-tag">Noite</span>
+          </div>
+        </div>
+
+        <a href="#" class="btn" data-link="consistencia">Criar minha Modelo IA</a>
+      </div>
+    </section>
+
+    <!-- ABA 3: VÍDEO / MODELO 100% IA -->
+    <section class="panel" id="tab-video">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Modelo & Vídeo Realista</div>
+          <span class="tag">Autoplay</span>
+        </div>
+        <div class="video-headline">Crie sua modelo 100% por IA — realismo cinematográfico e total liberdade criativa no seu controle.</div>
+        <div class="card-desc">Iluminação natural, textura de pele real e movimento fluido em vídeo vertical.</div>
+
+        <div class="video-box">
+          <video src="amostra.mp4" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+
+        <a href="#" class="btn" data-link="video">Falar com a Omni Stratagem</a>
+      </div>
+    </section>
+
+    <!-- ABA 4: CARTOON & PERSONAGENS -->
+    <section class="panel" id="tab-cartoon">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Foto → Cartoon & Personagens</div>
+          <span class="tag">Arraste ↔</span>
+        </div>
+        <div class="card-desc">Transforme fotos reais em desenhos animados ou personagens infantis ultra-realistas.</div>
+
+        <div class="compare-box" data-compare>
+          <img src="cartoon-antes.jpg" alt="Foto original" />
+          <img src="cartoon-depois.jpg" alt="Cartoon realista" class="img-after" />
+          <div class="slider-line"></div>
+          <div class="slider-knob">↔</div>
+          <span class="compare-label label-before">Foto</span>
+          <span class="compare-label label-after">Cartoon</span>
+        </div>
+
+        <a href="#" class="btn" data-link="cartoon">Explorar Estúdio Cartoon</a>
+      </div>
+    </section>
+
+    <!-- ABA 5: ACESSO & DIFERENCIAIS -->
+    <section class="panel" id="tab-sobre">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">O que você encontra no Estúdio</div>
+        </div>
+        <div class="card-desc">Acesso privado às ferramentas com alta fidelidade e consistência visual.</div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <strong>Faceswap Preciso</strong>
+            <span>Preservação de poros, expressão e luz.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Modelos Únicas</strong>
+            <span>Mesmo rosto em qualquer cenário.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Vídeo Fluido</strong>
+            <span>Movimento natural em 9:16.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Acesso Privado</strong>
+            <span>Ambiente protegido e sob demanda.</span>
+          </div>
+        </div>
+
+        <a href="#" class="btn" data-link="instagram">Seguir @omni_stratagem</a>
+        <a href="#" class="btn btn-outline" data-link="acesso">Em breve: Acesso Kirvano</a>
+      </div>
+    </section>
 
     <footer>© 2026 Omni Stratagem Studio</footer>
   </div>
@@ -409,13 +471,15 @@
   <script>
     // ========================================================
     // PAINEL FÁCIL DE LINKS — QUANDO ATIVAR A KIRVANO,
-    // BASTA TROCAR OS LINKS AQUI EMBAIXO (EM UM ÚNICO LUGAR)
+    // TROQUE OS LINKS AQUI EM UM ÚNICO LUGAR
     // ========================================================
     const CONFIG_LINKS = {
-      faceswap:  "https://instagram.com/omni_stratagem",
-      cartoon:   "https://instagram.com/omni_stratagem",
-      video:     "https://instagram.com/omni_stratagem",
-      instagram: "https://instagram.com/omni_stratagem"
+      faceswap:     "https://instagram.com/omni_stratagem",
+      consistencia: "https://instagram.com/omni_stratagem",
+      video:        "https://instagram.com/omni_stratagem",
+      cartoon:      "https://instagram.com/omni_stratagem",
+      instagram:    "https://instagram.com/omni_stratagem",
+      acesso:       "https://instagram.com/omni_stratagem"
     };
 
     document.querySelectorAll("[data-link]").forEach((btn) => {
@@ -423,14 +487,28 @@
       if (CONFIG_LINKS[key]) btn.href = CONFIG_LINKS[key];
     });
 
-    // Slider inteligente: só move se o movimento horizontal for maior que o vertical
+    // Troca de Abas estilo Aplicativo
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Slider Inteligente (não trava a rolagem vertical)
     document.querySelectorAll("[data-compare]").forEach((box) => {
       const imgAfter = box.querySelector(".img-after");
       const line = box.querySelector(".slider-line");
       const knob = box.querySelector(".slider-knob");
-      let startX = 0;
-      let startY = 0;
-      let mode = null; // "slide" ou "scroll"
+      let startX = 0, startY = 0, mode = null;
 
       function updateSlider(clientX) {
         const rect = box.getBoundingClientRect();
@@ -460,7 +538,6 @@
         }
       }, { passive: false });
 
-      // Suporte ao mouse no PC
       let mouseDown = false;
       box.addEventListener("mousedown", (e) => { mouseDown = true; updateSlider(e.clientX); });
       window.addEventListener("mousemove", (e) => { if (mouseDown) updateSlider(e.clientX); });
